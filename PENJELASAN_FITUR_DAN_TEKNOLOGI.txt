@@ -1,0 +1,1164 @@
+================================================================================
+                    PENJELASAN FITUR DAN TEKNOLOGI
+                    NUTRITION ANALYSIS PRO (NUTRI LABS)
+================================================================================
+
+I. PENDAHULUAN
+================================================================================
+
+Nutrition Analysis Pro adalah sistem web profesional yang dirancang khusus untuk 
+analisis kandungan gizi lengkap. Sistem ini ditujukan untuk ahli gizi, nutrisionis, 
+klinik, dapur rumah sakit, catering diet, industri pangan, dan peneliti. Sistem ini 
+menyediakan berbagai fitur canggih untuk melakukan analisis nutrisi secara otomatis, 
+akurat, dan komprehensif.
+
+
+II. PENJELASAN FITUR SECARA LENGKAP
+================================================================================
+
+A. SISTEM AUTENTIKASI DAN KEAMANAN
+-----------------------------------
+Fitur ini menyediakan sistem login dan registrasi yang aman untuk pengguna. Setiap 
+pengguna memiliki akun terpisah dengan data yang terisolasi. Sistem ini mendukung 
+role-based access control dengan dua level akses yaitu admin dan user biasa.
+
+Fungsi:
+- Login dan registrasi pengguna dengan validasi data
+- Manajemen session dengan timeout otomatis
+- Password hashing menggunakan bcrypt untuk keamanan maksimal
+- Isolasi data antar pengguna (user isolation)
+- Role-based access control (admin dan user)
+
+Alasan Penggunaan:
+Keamanan data adalah prioritas utama dalam sistem kesehatan. Sistem autentikasi 
+yang kuat diperlukan untuk melindungi data pasien dan informasi nutrisi sensitif. 
+Password hashing dengan bcrypt memastikan password tidak dapat dibaca bahkan jika 
+database diretas.
+
+
+B. DATABASE PANGAN INDONESIA DAN INTERNASIONAL
+-----------------------------------------------
+Fitur ini menyediakan database makanan yang komprehensif dengan data dari berbagai 
+sumber terpercaya. Database mencakup makanan lokal Indonesia dan internasional dengan 
+informasi nutrisi lengkap.
+
+Fungsi:
+- Pencarian makanan dengan filter canggih
+- Tampilan detail makanan dengan informasi nutrisi lengkap
+- Data dari TKPI, FSANZ, DKBM/DKP Indonesia, USDA FoodData Central, dan NutriSurvey
+- Sistem verifikasi makanan oleh admin untuk memastikan akurasi data
+- Import data makanan via CSV/Excel untuk menambah database
+- Custom Food Builder untuk menambah makanan baru yang belum ada di database
+
+Alasan Penggunaan:
+Database makanan yang lengkap dan akurat adalah fondasi dari sistem analisis nutrisi. 
+Dengan menggabungkan data dari berbagai sumber terpercaya, sistem dapat menyediakan 
+informasi nutrisi yang komprehensif untuk berbagai jenis makanan.
+
+
+C. ANALISIS RESEP OTOMATIS
+---------------------------
+Fitur ini memungkinkan pengguna untuk membuat resep dengan daftar bahan dan jumlah, 
+kemudian sistem akan secara otomatis menghitung total nutrisi dari seluruh bahan 
+yang digunakan.
+
+Fungsi:
+- Input resep dengan multiple ingredients (bahan baku)
+- Perhitungan otomatis total nutrisi per resep
+- Perhitungan nutrisi per porsi berdasarkan jumlah porsi
+- Perhitungan nutrisi per 100 gram untuk standarisasi
+- Visualisasi data dengan grafik pie untuk makronutrien
+- Grafik bar untuk vitamin dan mineral
+- Perbandingan dengan AKG (Angka Kecukupan Gizi) atau DRI (Dietary Reference Intake)
+- Edit dan hapus resep yang sudah dibuat
+- Export resep ke berbagai format (JSON, PDF, Excel)
+
+Alasan Penggunaan:
+Analisis resep otomatis menghemat waktu dan mengurangi kesalahan perhitungan manual. 
+Dengan sistem ini, ahli gizi dapat dengan cepat mengetahui kandungan nutrisi dari 
+sebuah resep tanpa perlu menghitung secara manual setiap nutrisi dari setiap bahan.
+
+
+D. CUSTOM FOOD BUILDER
+----------------------
+Fitur ini memungkinkan pengguna untuk menambahkan makanan baru ke database jika 
+makanan tersebut belum tersedia. Makanan yang ditambahkan dapat digunakan oleh 
+pengguna lain setelah diverifikasi oleh admin.
+
+Fungsi:
+- Form input untuk menambah makanan baru dengan data nutrisi lengkap
+- Import makanan via Excel/CSV untuk batch import
+- Sistem request makanan baru yang akan diverifikasi admin
+- Makanan yang sudah diverifikasi dapat digunakan oleh semua pengguna
+
+Alasan Penggunaan:
+Tidak semua makanan tersedia di database standar. Custom Food Builder memungkinkan 
+pengguna untuk menambahkan makanan lokal atau spesifik yang mereka butuhkan, sehingga 
+database terus berkembang dan lebih relevan dengan kebutuhan pengguna.
+
+
+E. MEAL PLAN ANALYZER
+---------------------
+Fitur ini memungkinkan pengguna untuk membuat rencana makan harian, mingguan, atau 
+bulanan dan menganalisis total nutrisi dari seluruh makanan yang dikonsumsi dalam 
+periode tersebut.
+
+Fungsi:
+- Membuat meal plan untuk periode harian, mingguan, atau bulanan
+- Menambahkan makanan dan resep ke dalam meal plan
+- Perhitungan total energi dan nutrisi dari seluruh makanan dalam meal plan
+- Grafik perbandingan kebutuhan vs asupan nutrisi
+- Rekomendasi penyesuaian jika ada kekurangan atau kelebihan nutrisi
+- Edit dan hapus meal plan
+
+Alasan Penggunaan:
+Meal plan analyzer membantu ahli gizi untuk merencanakan menu yang seimbang untuk 
+pasien. Dengan melihat total nutrisi dari seluruh makanan dalam periode tertentu, 
+ahli gizi dapat memastikan pasien mendapatkan nutrisi yang cukup dan seimbang.
+
+
+F. NUTRITION WARNING SYSTEM
+----------------------------
+Fitur ini secara otomatis mendeteksi dan memberikan peringatan jika ada nutrisi yang 
+berlebihan atau kurang dalam analisis resep atau meal plan.
+
+Fungsi:
+- Alert otomatis untuk sodium tinggi (>2300mg per hari)
+- Peringatan untuk gula berlebihan (>50g)
+- Peringatan untuk lemak trans tinggi (>2g)
+- Deteksi defisiensi vitamin dan mineral
+- Peringatan khusus untuk kondisi klinis tertentu (diabetes, CKD, hipertensi)
+- Klasifikasi tingkat keparahan (high, medium, low)
+
+Alasan Penggunaan:
+Sistem peringatan otomatis membantu ahli gizi untuk dengan cepat mengidentifikasi 
+masalah nutrisi yang berpotensi membahayakan kesehatan pasien. Dengan peringatan yang 
+proaktif, ahli gizi dapat melakukan penyesuaian sebelum masalah menjadi serius.
+
+
+G. KALKULATOR STATUS GIZI
+--------------------------
+Fitur ini menyediakan berbagai kalkulator untuk menghitung status gizi berdasarkan 
+data antropometri dan standar WHO.
+
+Fungsi:
+- Kalkulator Status Gizi Balita (0-5 tahun) dengan standar WHO Child Growth Standards
+- Kalkulator Status Gizi Anak dan Remaja (5-19 tahun)
+- Kalkulator Status Gizi Dewasa
+- Kalkulator Kebutuhan Gizi Ibu Hamil
+- Perhitungan Z-Score dan Percentile berdasarkan data WHO
+- Perhitungan BB/U (Berat Badan per Umur), TB/U (Tinggi Badan per Umur), BB/TB 
+  (Berat Badan per Tinggi Badan), dan IMT/U (Indeks Massa Tubuh per Umur)
+- Visualisasi hasil dengan grafik pertumbuhan
+
+Alasan Penggunaan:
+Kalkulator status gizi membantu ahli gizi untuk dengan cepat dan akurat menentukan 
+status gizi pasien berdasarkan data antropometri. Dengan menggunakan standar WHO, 
+hasil perhitungan dapat dibandingkan dengan standar internasional yang diakui.
+
+
+H. DASHBOARD PROFESIONAL
+------------------------
+Fitur ini menyediakan dashboard interaktif yang menampilkan statistik dan ringkasan 
+data penting dalam bentuk visual yang mudah dipahami.
+
+Fungsi:
+- Statistik cards menampilkan total makanan, resep, meal plan, dan pengguna
+- Grafik pie untuk distribusi makanan per sumber
+- Grafik bar untuk statistik verifikasi makanan
+- Daftar resep terakhir yang dibuat
+- Quick actions untuk akses cepat ke fitur utama
+- Tampilan berbeda untuk admin dan user biasa
+
+Alasan Penggunaan:
+Dashboard memberikan gambaran cepat tentang status sistem dan aktivitas pengguna. 
+Dengan visualisasi data yang baik, pengguna dapat dengan cepat memahami informasi 
+penting tanpa perlu melihat detail yang rumit.
+
+
+I. EXPORT PROFESIONAL
+---------------------
+Fitur ini memungkinkan pengguna untuk mengekspor hasil analisis ke berbagai format 
+untuk keperluan dokumentasi atau presentasi.
+
+Fungsi:
+- Export ke PDF dengan grafik dan tabel nutrisi lengkap
+- Export ke Excel (.xlsx) untuk analisis lebih lanjut
+- Export ke JSON untuk integrasi dengan sistem lain
+- Export detail bahan baku resep
+- Template export yang profesional dan siap digunakan
+
+Alasan Penggunaan:
+Export profesional memungkinkan ahli gizi untuk membuat laporan dan dokumentasi 
+yang dapat dibagikan dengan kolega atau pasien. Format yang beragam memungkinkan 
+fleksibilitas dalam penggunaan data.
+
+J. ADMIN PANEL
+--------------
+Fitur ini menyediakan panel administrasi untuk mengelola sistem secara keseluruhan.
+
+Fungsi:
+- Verifikasi makanan yang ditambahkan oleh pengguna
+- Manajemen pengguna (ubah role, hapus user)
+- Import makanan dalam jumlah besar
+- Manajemen preset nutrisi (AKG)
+- Monitoring aktivitas sistem
+
+Alasan Penggunaan:
+Admin panel memungkinkan administrator untuk mengelola dan memelihara sistem secara 
+efektif. Dengan kontrol yang tepat, kualitas data dan keamanan sistem dapat 
+terjaga dengan baik.
+
+
+III. TEKNOLOGI YANG DIGUNAKAN
+================================================================================
+
+A. BACKEND
+----------
+1. PHP 7.4+
+   - Bahasa pemrograman server-side yang digunakan untuk logika bisnis
+   - Versi 7.4+ dipilih karena dukungan fitur modern dan performa yang baik
+   - Alasan: PHP adalah bahasa yang matang, memiliki ekosistem yang luas, dan mudah 
+     di-deploy di berbagai server
+
+2. PDO (PHP Data Objects)
+   - Interface untuk mengakses database dengan prepared statements
+   - Alasan: PDO menyediakan keamanan terhadap SQL injection dan mendukung berbagai 
+     jenis database
+
+3. MySQL 5.7+
+   - Database management system untuk menyimpan data
+   - Alasan: MySQL adalah database yang stabil, performa tinggi, dan banyak digunakan 
+     di industri, sehingga mudah untuk maintenance dan scaling
+
+B. FRONTEND
+-----------
+1. Bootstrap 5.3
+   - Framework CSS untuk membangun UI yang responsive dan modern
+   - Alasan: Bootstrap menyediakan komponen UI siap pakai yang konsisten, responsive, 
+     dan mudah dikustomisasi, sehingga mempercepat pengembangan
+
+2. Chart.js 4.4
+   - Library JavaScript untuk membuat grafik dan visualisasi data
+   - Alasan: Chart.js mudah digunakan, ringan, dan menghasilkan grafik yang menarik 
+     secara visual, cocok untuk menampilkan data nutrisi
+
+3. Font Awesome 6.4
+   - Library icon untuk mempercantik tampilan
+   - Alasan: Font Awesome menyediakan ribuan icon yang konsisten dan mudah digunakan, 
+     meningkatkan user experience
+
+4. jQuery 3.7.1
+   - Library JavaScript untuk manipulasi DOM dan AJAX
+   - Alasan: jQuery menyederhanakan manipulasi DOM dan membuat kode JavaScript lebih 
+     mudah ditulis dan dibaca
+
+C. KEAMANAN
+-----------
+1. Password Hashing (bcrypt)
+   - Algoritma hashing untuk menyimpan password secara aman
+   - Alasan: bcrypt adalah algoritma yang dirancang khusus untuk password, dengan 
+     cost factor yang dapat disesuaikan untuk melawan serangan brute force
+
+2. Prepared Statements
+   - Metode untuk mengeksekusi query SQL dengan parameter terpisah
+   - Alasan: Prepared statements mencegah SQL injection dengan memisahkan struktur 
+     query dari data input
+
+3. Session Management
+   - Sistem untuk mengelola sesi pengguna dengan timeout otomatis
+   - Alasan: Session management memastikan keamanan dengan membatasi waktu akses 
+     dan mencegah session hijacking
+
+4. Input Sanitization
+   - Proses pembersihan data input dari karakter berbahaya
+   - Alasan: Sanitization mencegah XSS (Cross-Site Scripting) dan serangan lainnya 
+     yang memanfaatkan input pengguna
+
+5. Content Security Policy (CSP)
+   - Header HTTP untuk mencegah XSS dan serangan injection lainnya
+   - Alasan: CSP memberikan lapisan keamanan tambahan dengan membatasi sumber daya 
+     yang dapat dimuat oleh browser
+
+D. INFRASTRUKTUR
+----------------
+1. Apache/Nginx dengan mod_rewrite
+   - Web server dengan dukungan URL rewriting
+   - Alasan: mod_rewrite memungkinkan clean URL yang lebih user-friendly dan SEO-friendly
+
+2. PHP Extensions
+   - PDO, PDO_MySQL, GD, mbstring
+   - Alasan: Extension ini diperlukan untuk koneksi database, manipulasi gambar, dan 
+     dukungan karakter multibyte (untuk bahasa Indonesia)
+
+
+IV. ALASAN PENGGUNAAN TEKNOLOGI TERSEBUT
+================================================================================
+
+A. PHP SEBAGAI BACKEND
+----------------------
+PHP dipilih karena:
+1. Maturity: PHP adalah bahasa yang sudah matang dengan ekosistem yang sangat luas
+2. Ease of Deployment: PHP mudah di-deploy di berbagai hosting dan server
+3. Performance: PHP 7.4+ memiliki performa yang sangat baik untuk aplikasi web
+4. Community: Komunitas PHP yang besar memudahkan mendapatkan bantuan dan library
+5. Cost: PHP adalah open source dan gratis, mengurangi biaya pengembangan
+
+B. MYSQL SEBAGAI DATABASE
+--------------------------
+MySQL dipilih karena:
+1. Reliability: MySQL adalah database yang sangat stabil dan teruji
+2. Performance: Performa MySQL sangat baik untuk aplikasi web dengan traffic tinggi
+3. Compatibility: MySQL kompatibel dengan berbagai hosting dan server
+4. Tools: Banyak tools yang tersedia untuk mengelola MySQL (phpMyAdmin, dll)
+5. Standard: MySQL adalah standar industri untuk aplikasi web PHP
+
+C. BOOTSTRAP SEBAGAI FRAMEWORK CSS
+-----------------------------------
+Bootstrap dipilih karena:
+1. Responsive: Bootstrap menyediakan grid system yang membuat website responsive 
+   dengan mudah
+2. Components: Banyak komponen UI siap pakai yang mempercepat pengembangan
+3. Consistency: Bootstrap memastikan tampilan konsisten di berbagai browser
+4. Customization: Bootstrap mudah dikustomisasi sesuai kebutuhan
+5. Documentation: Dokumentasi Bootstrap yang sangat lengkap dan mudah dipahami
+
+D. CHART.JS UNTUK VISUALISASI
+------------------------------
+Chart.js dipilih karena:
+1. Ease of Use: Chart.js sangat mudah digunakan dengan API yang sederhana
+2. Lightweight: Library ini ringan dan tidak membebani performa website
+3. Beautiful: Chart.js menghasilkan grafik yang menarik secara visual
+4. Responsive: Grafik yang dihasilkan responsive dan dapat disesuaikan
+5. Free: Chart.js adalah open source dan gratis
+
+E. KEAMANAN YANG KOMPREHENSIF
+------------------------------
+Sistem keamanan yang komprehensif dipilih karena:
+1. Healthcare Data: Data kesehatan adalah data sensitif yang harus dilindungi
+2. Compliance: Sistem harus memenuhi standar keamanan untuk data kesehatan
+3. Trust: Keamanan yang baik membangun kepercayaan pengguna
+4. Prevention: Lebih baik mencegah serangan daripada menanganinya setelah terjadi
+5. Best Practice: Mengikuti best practice keamanan adalah wajib untuk aplikasi web modern
+
+
+V. FLOW KERJA SINGKAT
+================================================================================
+
+A. FLOW AUTENTIKASI
+-------------------
+1. Pengguna mengakses halaman login
+2. Sistem memvalidasi kredensial (username dan password)
+3. Password di-hash dengan bcrypt dan dibandingkan dengan hash di database
+4. Jika valid, sistem membuat session dan mengarahkan ke dashboard
+5. Setiap request selanjutnya dicek session-nya
+6. Session timeout setelah periode tidak aktif
+
+B. FLOW ANALISIS RESEP
+-----------------------
+1. Pengguna membuat resep baru dengan mengisi nama dan jumlah porsi
+2. Pengguna menambahkan bahan baku dengan memilih dari database makanan
+3. Pengguna memasukkan jumlah setiap bahan dalam gram
+4. Sistem menghitung nutrisi setiap bahan berdasarkan jumlah yang dimasukkan
+5. Sistem menjumlahkan semua nutrisi untuk mendapatkan total nutrisi resep
+6. Sistem menghitung nutrisi per porsi (total dibagi jumlah porsi)
+7. Sistem menghitung nutrisi per 100g (untuk standarisasi)
+8. Sistem membandingkan dengan AKG yang dipilih pengguna
+9. Sistem menampilkan hasil dengan grafik dan tabel
+10. Sistem memberikan peringatan jika ada nutrisi yang berlebihan atau kurang
+
+C. FLOW MEAL PLAN ANALYZER
+---------------------------
+1. Pengguna membuat meal plan baru dengan memilih periode (harian/mingguan/bulanan)
+2. Pengguna menambahkan makanan atau resep ke dalam meal plan
+3. Pengguna memasukkan jumlah setiap makanan/resep
+4. Sistem menghitung nutrisi dari setiap makanan/resep
+5. Sistem menjumlahkan semua nutrisi untuk mendapatkan total nutrisi meal plan
+6. Sistem membandingkan dengan kebutuhan nutrisi harian
+7. Sistem menampilkan grafik perbandingan kebutuhan vs asupan
+8. Sistem memberikan rekomendasi jika ada kekurangan atau kelebihan nutrisi
+
+D. FLOW KALKULATOR STATUS GIZI
+-------------------------------
+1. Pengguna mengakses kalkulator sesuai kategori (balita/dewasa/hamil)
+2. Pengguna memasukkan data antropometri (berat badan, tinggi badan, umur, jenis kelamin)
+3. Sistem menghitung usia dalam hari/bulan berdasarkan tanggal lahir
+4. Sistem mengambil data referensi WHO dari database berdasarkan usia dan jenis kelamin
+5. Sistem menghitung Z-Score dan Percentile menggunakan rumus WHO
+6. Sistem menghitung berbagai indikator (BB/U, TB/U, BB/TB, IMT/U)
+7. Sistem menentukan status gizi berdasarkan Z-Score
+8. Sistem menampilkan hasil dengan grafik pertumbuhan dan rekomendasi
+
+E. FLOW MODUL KLINIS
+---------------------
+1. Pengguna memilih tipe pasien (diabetes, CKD, hipertensi, dll)
+2. Sistem memuat batasan nutrisi sesuai kondisi pasien
+3. Pengguna memasukkan data resep atau meal plan
+4. Sistem menganalisis nutrisi dengan mempertimbangkan batasan kondisi pasien
+5. Sistem memberikan peringatan khusus jika ada nutrisi yang melebihi batasan
+6. Sistem memberikan rekomendasi diet sesuai standar PERSAGI/ADA
+7. Sistem menampilkan hasil analisis dengan highlight pada nutrisi kritis
+
+F. FLOW EXPORT DATA
+-------------------
+1. Pengguna memilih resep atau meal plan yang ingin diekspor
+2. Pengguna memilih format export (PDF, Excel, atau JSON)
+3. Sistem mengambil data lengkap dari database
+4. Sistem memformat data sesuai format yang dipilih
+5. Untuk PDF: Sistem membuat dokumen PDF dengan grafik dan tabel
+6. Untuk Excel: Sistem membuat file Excel dengan multiple sheet
+7. Untuk JSON: Sistem mengkonversi data ke format JSON
+8. Sistem mengunduh file ke komputer pengguna
+
+G. FLOW API REQUEST
+-------------------
+1. Client mengirim request ke endpoint API dengan API key
+2. Sistem memvalidasi API key dari header atau query parameter
+3. Sistem memeriksa rate limiting (jumlah request per jam)
+4. Jika valid, sistem memproses request sesuai endpoint
+5. Sistem mengambil data dari database
+6. Sistem memformat response dalam format JSON
+7. Sistem mengembalikan response ke client
+
+
+VI. RUMUS-RUMUS YANG DIGUNAKAN
+================================================================================
+
+Sistem ini menggunakan berbagai rumus dan metode perhitungan yang telah diakui secara 
+internasional dan nasional untuk memastikan akurasi hasil analisis. Berikut adalah 
+penjelasan lengkap mengenai rumus-rumus yang digunakan:
+
+A. RUMUS PERHITUNGAN STATUS GIZI
+---------------------------------
+
+1. Indeks Massa Tubuh (BMI)
+   Rumus: BMI = Berat Badan (kg) / (Tinggi Badan (m))²
+   
+   Klasifikasi BMI (WHO):
+   - Kurus (Underweight): BMI < 18.5
+   - Normal: 18.5 ≤ BMI < 25
+   - Gemuk (Overweight): 25 ≤ BMI < 30
+   - Obesitas (Obese): BMI ≥ 30
+
+2. Z-Score dengan Metode LMS (Lambda-Mu-Sigma)
+   Metode LMS adalah metode statistik yang digunakan WHO untuk menghitung Z-score 
+   berdasarkan distribusi data pertumbuhan.
+   
+   Rumus Z-Score:
+   - Jika L = 0: Z = ln(X/M) / S
+   - Jika L ≠ 0: Z = ((X/M)^L - 1) / (L × S)
+   
+   Keterangan:
+   - X = Nilai pengukuran (berat badan, tinggi badan, atau BMI)
+   - M = Median (nilai tengah distribusi)
+   - L = Lambda (parameter transformasi Box-Cox)
+   - S = Sigma (koefisien variasi)
+   
+   Indikator yang dihitung:
+   - BB/U (Berat Badan menurut Umur)
+   - TB/U (Tinggi Badan menurut Umur)
+   - BB/TB (Berat Badan menurut Tinggi Badan)
+   - IMT/U (Indeks Massa Tubuh menurut Umur)
+   
+   Klasifikasi Status Gizi berdasarkan Z-Score (Permenkes No.2 Tahun 2020):
+   - Gizi Buruk: Z < -3 SD
+   - Gizi Kurang: -3 SD ≤ Z < -2 SD
+   - Gizi Baik: -2 SD ≤ Z ≤ +1 SD
+   - Risiko Lebih: +1 SD < Z ≤ +2 SD
+   - Gizi Lebih: +2 SD < Z ≤ +3 SD
+   - Obesitas: Z > +3 SD
+
+3. Ideal Body Weight (IBW)
+   Sistem menyediakan beberapa rumus untuk menghitung berat badan ideal:
+   
+   a. Rumus Robinson (1983) - Paling Akurat
+      Pria: IBW = 52 + (1.9 × (tinggi dalam inci - 60))
+      Wanita: IBW = 49 + (1.7 × (tinggi dalam inci - 60))
+   
+   b. Rumus Devine (1974)
+      Pria: IBW = 50 + (2.3 × (tinggi dalam inci - 60))
+      Wanita: IBW = 45.5 + (2.3 × (tinggi dalam inci - 60))
+   
+   c. Rumus Broca/WHO
+      Pria: IBW = (tinggi dalam meter - 1) × 100
+      Wanita: IBW = (tinggi dalam meter - 1) × 100 × 0.9
+
+4. Adjusted Body Weight (ABW)
+   Digunakan untuk pasien dengan BMI > 25:
+   ABW = IBW + 0.25 × (Berat Badan Aktual - IBW)
+
+5. Body Fat Percentage
+   Sistem menggunakan beberapa rumus untuk estimasi persentase lemak tubuh:
+   
+   a. Rumus Deurenberg (1991)
+      BF% = (1.20 × BMI) + (0.23 × Usia) - (10.8 × Gender Factor) - 5.4
+      Gender Factor: 1 untuk pria, 0 untuk wanita
+   
+   b. Rumus Jackson-Pollock (1978) - Simplified
+      Pria: BF% = (1.20 × BMI) + (0.23 × Usia) - 16.2
+      Wanita: BF% = (1.20 × BMI) + (0.23 × Usia) - 5.4
+
+B. RUMUS PERHITUNGAN KEBUTUHAN ENERGI (BMR/TDEE)
+------------------------------------------------
+
+1. Basal Metabolic Rate (BMR)
+   Sistem menyediakan beberapa rumus untuk menghitung BMR:
+   
+   a. Rumus Harris-Benedict (1919)
+      Pria: BMR = 66.5 + (13.75 × BB) + (5.003 × TB) - (6.755 × Usia)
+      Wanita: BMR = 655.1 + (9.563 × BB) + (1.850 × TB) - (4.676 × Usia)
+   
+   b. Rumus Mifflin-St Jeor (1990) - Paling Akurat untuk Populasi Modern
+      Pria: BMR = (10 × BB) + (6.25 × TB) - (5 × Usia) + 5
+      Wanita: BMR = (10 × BB) + (6.25 × TB) - (5 × Usia) - 161
+   
+   c. Rumus Katch-McArdle (Membutuhkan Body Fat %)
+      BMR = 370 + (21.6 × Lean Body Mass)
+      Lean Body Mass = Berat Badan × (1 - Body Fat % / 100)
+   
+   d. Rumus WHO/FAO/UNU (Digunakan pada AKG Indonesia)
+      Untuk wanita 18-30 tahun: BMR = (14.7 × BB) + 496
+      Untuk wanita 30-60 tahun: BMR = (8.7 × BB) + 829
+      Untuk wanita >60 tahun: BMR = (10.5 × BB) + 596
+      Untuk pria 18-30 tahun: BMR = (15.3 × BB) + 679
+      Untuk pria 30-60 tahun: BMR = (11.6 × BB) + 879
+      Untuk pria >60 tahun: BMR = (13.5 × BB) + 487
+
+2. Total Daily Energy Expenditure (TDEE)
+   TDEE = BMR × Physical Activity Level (PAL)
+   
+   Physical Activity Level (PAL) - Nilai Praktis WHO/FAO/UNU:
+   - Sedentary (Tidak Aktif): 1.2 - 1.3
+   - Light Activity (Aktivitas Ringan): 1.4 - 1.5
+   - Moderate Activity (Aktivitas Sedang): 1.6 - 1.7
+   - High Activity (Aktivitas Tinggi): 1.8 - 1.9
+   - Very High Activity (Aktivitas Sangat Tinggi): 2.0 - 2.4
+
+3. Schofield Equation (untuk Anak dan Remaja)
+   Digunakan untuk menghitung BMR anak dan remaja berdasarkan usia dan jenis kelamin.
+   Data parameter diambil dari WHO/FAO/UNU Human Energy Requirements (2004).
+
+4. Oxford Equation
+   Alternatif rumus BMR yang digunakan sebagai perbandingan.
+
+C. RUMUS PERHITUNGAN KEBUTUHAN GIZI KHUSUS
+------------------------------------------
+
+1. Kebutuhan Gizi Ibu Hamil (AKG 2019)
+   Trimester 1: +180 kkal/hari
+   Trimester 2: +300 kkal/hari, +20g protein
+   Trimester 3: +300 kkal/hari, +20g protein
+
+2. Kebutuhan Gizi Ibu Menyusui (AKG 2019)
+   0-6 bulan: +330 kkal/hari, +18g protein
+   7-12 bulan: +400 kkal/hari, +18g protein
+
+3. Distribusi Makronutrien
+   Sistem menghitung kebutuhan makronutrien berdasarkan persentase kalori:
+   - Protein: 15-20% dari total kalori (1g protein = 4 kkal)
+   - Lemak: 25-30% dari total kalori (1g lemak = 9 kkal)
+   - Karbohidrat: Sisa kalori setelah protein dan lemak (1g karbohidrat = 4 kkal)
+   
+   Rumus:
+   Protein (g) = (Total Kalori × % Protein) / 4
+   Lemak (g) = (Total Kalori × % Lemak) / 9
+   Karbohidrat (g) = (Total Kalori - (Protein × 4) - (Lemak × 9)) / 4
+
+D. RUMUS PERHITUNGAN NUTRISI RESEP
+-----------------------------------
+
+1. Perhitungan Nutrisi per Bahan
+   Nutrisi Bahan = (Jumlah Bahan dalam gram / 100) × Nilai Nutrisi per 100g
+
+2. Perhitungan Total Nutrisi Resep
+   Total Nutrisi = Σ (Nutrisi setiap bahan)
+
+3. Perhitungan Nutrisi per Porsi
+   Nutrisi per Porsi = Total Nutrisi / Jumlah Porsi
+
+4. Perhitungan Nutrisi per 100g
+   Nutrisi per 100g = (Total Nutrisi / Total Berat Resep) × 100
+
+5. Perhitungan dengan Yield Factor (BDD - Berat Dapat Dimakan)
+   Sistem memperhitungkan yield factor untuk bahan yang memiliki bagian tidak dapat 
+   dimakan (kulit, biji, dll):
+   Nutrisi Aktual = Nutrisi Bahan × Yield Factor
+
+E. RUMUS PERHITUNGAN PERBANDINGAN DENGAN AKG
+---------------------------------------------
+
+1. Persentase Pemenuhan AKG
+   % Pemenuhan = (Asupan Nutrisi / Kebutuhan AKG) × 100%
+
+2. Klasifikasi Status Nutrisi
+   - Kurang: < 90% dari AKG
+   - Cukup: 90-110% dari AKG
+   - Berlebih: > 110% dari AKG
+
+3. Perhitungan Defisit/Excess
+   Defisit = Kebutuhan AKG - Asupan (jika asupan < kebutuhan)
+   Excess = Asupan - Batas Maksimum (jika asupan > batas maksimum)
+
+
+F. SUMBER DATA DAN STANDAR YANG DIGUNAKAN
+------------------------------------------
+
+1. WHO Child Growth Standards
+   - Digunakan untuk perhitungan status gizi balita (0-5 tahun)
+   - Data LMS (Lambda-Mu-Sigma) dari WHO Growth Reference 2007
+
+2. Permenkes No.2 Tahun 2020
+   - Standar Antropometri Anak Indonesia
+   - Digunakan untuk klasifikasi status gizi anak Indonesia
+
+3. AKG 2019 (Angka Kecukupan Gizi Indonesia)
+   - Peraturan Menteri Kesehatan RI No.28 Tahun 2019
+   - Digunakan untuk perhitungan kebutuhan gizi harian
+
+4. WHO/FAO/UNU Human Energy Requirements (2004)
+   - Digunakan untuk perhitungan kebutuhan energi
+
+5. IOM (Institute of Medicine) Dietary Reference Intakes
+   - Digunakan sebagai referensi tambahan untuk kebutuhan nutrisi
+
+6. Standar PERSAGI (Persatuan Ahli Gizi Indonesia)
+   - Digunakan untuk rekomendasi diet klinis
+
+
+VII. INPUTAN YANG DIPERLUKAN
+================================================================================
+
+Sistem ini memerlukan berbagai input dari pengguna untuk melakukan analisis nutrisi. 
+Berikut adalah daftar lengkap inputan yang diperlukan untuk setiap fitur:
+
+A. INPUTAN UNTUK KALKULATOR STATUS GIZI BALITA (0-5 TAHUN)
+-----------------------------------------------------------
+
+Inputan Wajib:
+1. Nama Anak (opsional)
+   - Tipe: Text
+   - Keterangan: Nama anak untuk identifikasi (opsional)
+
+2. Tanggal Lahir
+   - Tipe: Date
+   - Format: YYYY-MM-DD
+   - Keterangan: Tanggal lahir anak untuk menghitung usia
+
+3. Tanggal Ukur
+   - Tipe: Date
+   - Format: YYYY-MM-DD
+   - Keterangan: Tanggal pengukuran antropometri
+
+4. Usia (hari/bulan)
+   - Tipe: Number (readonly, dihitung otomatis)
+   - Range: 0-30 hari (untuk bayi baru lahir) atau 0-60 bulan
+   - Keterangan: Dihitung otomatis dari tanggal lahir dan tanggal ukur
+
+5. Jenis Kelamin
+   - Tipe: Select
+   - Opsi: Laki-laki / Perempuan
+   - Keterangan: Diperlukan untuk perhitungan Z-Score yang berbeda
+
+6. Berat Badan (kg)
+   - Tipe: Number
+   - Range: 0-50 kg
+   - Step: 0.01
+   - Keterangan: Berat badan dalam kilogram
+
+7. Tinggi Badan (cm)
+   - Tipe: Number
+   - Range: 0-150 cm
+   - Step: 0.1
+   - Keterangan: Tinggi badan dalam sentimeter
+
+8. Rumus Kebutuhan Gizi
+   - Tipe: Select
+   - Opsi: 
+     * AKG 2019 – Kemenkes RI
+     * WHO/FAO Human Energy Requirements (2004–2014)
+     * WHO Growth Standards (Z-Score)
+     * IOM EER – Estimated Energy Requirement
+     * RDA – Recommended Dietary Allowance (USA)
+     * DRI – Dietary Reference Intake
+     * FAO/WHO/UNU Protein and Energy Requirements
+     * Schofield Equation (BMR anak)
+     * Oxford Equation (BMR alternatif)
+     * WHO BMR Equation (anak 0–10 tahun)
+     * PAL (Physical Activity Level – WHO)
+
+Inputan Opsional:
+9. Tingkat Aktivitas
+   - Tipe: Select
+   - Opsi: Sedentary (1.0-1.4) / Low Active (1.4-1.6) / Moderate (1.6-1.9) / High Active (1.9-2.5)
+   - Keterangan: Hanya diperlukan untuk rumus yang memerlukan PAL
+
+10. Persentase Protein (%)
+    - Tipe: Number
+    - Range: 0-100%
+    - Default: 15%
+    - Keterangan: Persentase protein dari total kalori
+
+11. Persentase Lemak (%)
+    - Tipe: Number
+    - Range: 0-100%
+    - Default: 30%
+    - Keterangan: Persentase lemak dari total kalori
+
+12. Persentase Karbohidrat (%)
+    - Tipe: Number (readonly, dihitung otomatis)
+    - Default: 55%
+    - Keterangan: Dihitung otomatis (100% - Protein% - Lemak%)
+
+
+B. INPUTAN UNTUK KALKULATOR STATUS GIZI ANAK DAN REMAJA (5-19 TAHUN)
+----------------------------------------------------------------------
+
+Inputan Wajib:
+1. Nama (opsional)
+   - Tipe: Text
+   - Keterangan: Nama untuk identifikasi (opsional)
+
+2. Tanggal Lahir
+   - Tipe: Date
+   - Format: YYYY-MM-DD
+   - Keterangan: Tanggal lahir untuk menghitung usia
+
+3. Tanggal Ukur
+   - Tipe: Date
+   - Format: YYYY-MM-DD
+   - Keterangan: Tanggal pengukuran antropometri
+
+4. Usia (tahun)
+   - Tipe: Number (readonly, dihitung otomatis)
+   - Range: 5-19 tahun
+   - Keterangan: Dihitung otomatis dari tanggal lahir
+
+5. Jenis Kelamin
+   - Tipe: Select
+   - Opsi: Laki-laki / Perempuan
+
+6. Berat Badan (kg)
+   - Tipe: Number
+   - Range: 0-100 kg
+   - Step: 0.1
+
+7. Tinggi Badan (cm)
+   - Tipe: Number
+   - Range: 0-200 cm
+   - Step: 0.1
+
+8. Rumus Kebutuhan Gizi
+   - Tipe: Select
+   - Opsi: Sama seperti kalkulator balita
+
+Inputan Opsional:
+9. Tingkat Aktivitas
+   - Tipe: Select
+   - Opsi: Sedentary / Light / Moderate / High
+
+10. Persentase Protein, Lemak, Karbohidrat
+    - Tipe: Number
+    - Default: 15% protein, 30% lemak, 55% karbohidrat
+
+
+C. INPUTAN UNTUK KALKULATOR GIZI DEWASA (18+ TAHUN)
+----------------------------------------------------
+
+Form 1 - Status Gizi (Inputan Wajib):
+1. Nama (opsional)
+   - Tipe: Text
+
+2. Tanggal Lahir (opsional)
+   - Tipe: Date
+   - Keterangan: Untuk menghitung usia otomatis
+
+3. Jenis Kelamin
+   - Tipe: Select
+   - Opsi: Laki-laki / Perempuan
+
+4. Usia (tahun)
+   - Tipe: Number (readonly, dihitung otomatis)
+   - Range: 18-100 tahun
+
+5. Berat Badan (kg)
+   - Tipe: Number
+   - Range: 0-300 kg
+   - Step: 0.1
+
+6. Tinggi Badan (cm)
+   - Tipe: Number
+   - Range: 0-250 cm
+   - Step: 0.1
+
+Form 1 - Status Gizi (Inputan Opsional):
+7. Persentase Lemak Tubuh (%)
+   - Tipe: Number
+   - Range: 0-50%
+   - Step: 0.1
+   - Keterangan: Jika tidak diisi, akan diestimasi menggunakan rumus Deurenberg
+
+Form 2 - Kebutuhan Gizi (Inputan Wajib):
+8. Aktivitas Fisik
+   - Tipe: Select
+   - Opsi: 
+     * Sedentary (PAL: 1.55)
+     * Ringan (PAL: 1.76)
+     * Sedang (PAL: 2.10)
+     * Berat (PAL: 2.30-2.40)
+
+9. Tujuan Diet
+   - Tipe: Select
+   - Opsi:
+     * Defisit 500 kkal
+     * Defisit 400 kkal
+     * Defisit 300 kkal
+     * Defisit 200 kkal
+     * Defisit 100 kkal
+     * Maintenance
+     * Surplus 100 kkal
+     * Surplus 200 kkal
+     * Surplus 300 kkal
+     * Surplus 400 kkal
+     * Surplus 500 kkal
+
+10. Rumus BMR
+    - Tipe: Select
+    - Opsi:
+      * Mifflin-St Jeor (Rekomendasi)
+      * Harris-Benedict (Klasik)
+      * Katch-McArdle (Membutuhkan Body Fat %)
+
+Form 2 - Kebutuhan Gizi (Inputan Opsional):
+11. Kondisi Khusus (untuk wanita)
+    - Tipe: Select
+    - Opsi:
+      * Tidak sedang hamil dan tidak sedang menyusui
+      * Ibu hamil trimester 1
+      * Ibu hamil trimester 2
+      * Ibu hamil trimester 3
+      * Ibu menyusui 0-6 bulan
+      * Ibu menyusui 6-12 bulan
+
+12. Persentase Protein (%)
+    - Tipe: Number
+    - Range: 10-40%
+    - Default: 15%
+
+13. Persentase Lemak (%)
+    - Tipe: Number
+    - Range: 20-40%
+    - Default: 30%
+
+14. Persentase Karbohidrat (%)
+    - Tipe: Number (readonly, dihitung otomatis)
+    - Default: 55%
+
+
+D. INPUTAN UNTUK KALKULATOR KEBUTUHAN GIZI IBU HAMIL
+----------------------------------------------------
+
+Inputan Wajib:
+1. Nama (opsional)
+   - Tipe: Text
+
+2. Usia (tahun)
+   - Tipe: Number
+   - Range: 15-50 tahun
+
+3. Tinggi Badan (cm)
+   - Tipe: Number
+   - Range: 100-200 cm
+
+4. Berat Badan Sebelum Hamil (kg)
+   - Tipe: Number
+   - Range: 30-150 kg
+
+5. Berat Badan Saat Ini (kg) - untuk hamil
+   - Tipe: Number
+   - Range: 30-150 kg
+
+6. Usia Kehamilan (minggu)
+   - Tipe: Number
+   - Range: 1-42 minggu
+
+7. Teori Perhitungan BMR
+   - Tipe: Select
+   - Opsi:
+     * Indirect Calorimetry (IC) - Standar Emas
+     * Mifflin-St Jeor (REKOMENDASI)
+     * WHO/FAO/UNU (AKG Indonesia)
+     * Harris-Benedict
+
+8. Tingkat Aktivitas
+   - Tipe: Select
+   - Opsi: Sedentary / Light / Moderate / High
+
+Inputan Opsional:
+9. Nilai IC (jika memilih Indirect Calorimetry)
+   - Tipe: Number
+   - Keterangan: Nilai hasil pengukuran IC
+
+
+E. INPUTAN UNTUK ANALISIS RESEP
+--------------------------------
+
+Inputan Wajib:
+1. Nama Resep
+   - Tipe: Text
+   - Keterangan: Nama resep yang akan dianalisis
+
+2. Jumlah Porsi
+   - Tipe: Number
+   - Range: 1-1000
+   - Keterangan: Jumlah porsi yang dihasilkan resep
+
+3. Bahan Baku (minimal 1 bahan)
+   - Tipe: Multiple selection
+   - Setiap bahan memerlukan:
+     * Nama Bahan (dipilih dari database makanan)
+     * Jumlah (gram)
+     * Harga per kg (opsional)
+     * BDD/Yield Factor (opsional, dalam persentase)
+     * Catatan (opsional)
+
+Inputan Opsional:
+4. Deskripsi Resep
+   - Tipe: Textarea
+   - Keterangan: Deskripsi atau catatan tentang resep
+
+5. Cara Memasak
+   - Tipe: Textarea
+   - Keterangan: Instruksi cara memasak
+
+6. Target Nutrisi (Custom)
+   - Tipe: Multiple number fields
+   - Keterangan: Target nutrisi khusus jika ingin membandingkan dengan target tertentu
+   - Field yang tersedia:
+     * Energi (kkal)
+     * Protein (g)
+     * Lemak (g)
+     * Karbohidrat (g)
+     * Serat (g)
+     * Vitamin dan Mineral (berbagai jenis)
+     * Natrium (mg atau g)
+     * Target Harga (opsional)
+
+
+F. INPUTAN UNTUK MEAL PLAN ANALYZER
+------------------------------------
+
+Inputan Wajib:
+1. Nama Meal Plan
+   - Tipe: Text
+   - Keterangan: Nama untuk identifikasi meal plan
+
+2. Periode
+   - Tipe: Select
+   - Opsi: Harian / Mingguan / Bulanan
+
+3. Tanggal Mulai
+   - Tipe: Date
+   - Format: YYYY-MM-DD
+
+4. Item Makanan/Resep (minimal 1 item)
+   - Tipe: Multiple selection
+   - Setiap item memerlukan:
+     * Nama Makanan atau Resep (dipilih dari database)
+     * Jumlah (gram atau porsi)
+     * Waktu Makan (opsional: Sarapan, Makan Siang, Makan Malam, Snack)
+
+Inputan Opsional:
+5. Tipe Pasien
+   - Tipe: Select
+   - Opsi: 
+     * Umum
+     * Diabetes
+     * Gagal Ginjal (CKD)
+     * Hipertensi
+     * Dyslipidemia
+     * Obesitas
+     * dll.
+
+6. Catatan
+   - Tipe: Textarea
+   - Keterangan: Catatan tambahan tentang meal plan
+
+
+G. INPUTAN UNTUK CUSTOM FOOD BUILDER
+-------------------------------------
+
+Inputan Wajib:
+1. Kode Makanan
+   - Tipe: Text
+   - Keterangan: Kode unik untuk makanan
+
+2. Nama Makanan (Bahasa Indonesia)
+   - Tipe: Text
+
+3. Sumber Data
+   - Tipe: Select
+   - Opsi: 
+     * DKBM/DKP Indonesia
+     * USDA FoodData Central
+     * NutriSurvey
+     * Custom User Input
+
+4. Referensi Sumber
+   - Tipe: Text
+   - Keterangan: Wajib dicantumkan sumber/referensi data nutrisi
+
+5. Data Nutrisi per 100g:
+   - Makronutrien:
+     * Energi (kkal)
+     * Protein (g)
+     * Lemak (g)
+     * Karbohidrat (g)
+     * Serat (g)
+     * Gula (g)
+   
+   - Vitamin:
+     * Vitamin A (mcg)
+     * Vitamin B1, B2, B3, B5, B6, B9, B12 (mg/mcg)
+     * Vitamin C (mg)
+     * Vitamin D, E, K (mcg/mg)
+   
+   - Mineral:
+     * Kalsium (mg)
+     * Besi (mg)
+     * Zinc (mg)
+     * Natrium (mg)
+     * Kalium (mg)
+     * Magnesium (mg)
+     * Fosfor (mg)
+     * Iodium (mcg)
+     * Selenium (mcg)
+     * dll.
+   
+   - Asam Lemak:
+     * Omega-3 (g)
+     * Omega-6 (g)
+     * MUFA (g)
+     * PUFA (g)
+     * Lemak Trans (g)
+     * Lemak Jenuh (g)
+
+Inputan Opsional:
+6. Nama Makanan (Bahasa Inggris)
+   - Tipe: Text
+
+7. Yield Factor (BDD - Berat Dapat Dimakan)
+   - Tipe: Number
+   - Range: 0-100%
+   - Default: 100%
+   - Keterangan: Persentase bagian yang dapat dimakan
+
+
+H. INPUTAN UNTUK MODUL KLINIS
+------------------------------
+
+Inputan Wajib:
+1. Tipe Pasien
+   - Tipe: Select
+   - Opsi:
+     * Diabetes
+     * Gagal Ginjal (CKD)
+     * Hipertensi
+     * Dyslipidemia
+     * Obesitas
+     * Penyakit Hati
+     * Anak Balita
+     * Ibu Hamil
+     * Lansia
+
+2. Data Resep atau Meal Plan
+   - Tipe: Selection
+   - Keterangan: Pilih resep atau meal plan yang sudah dibuat untuk dianalisis
+
+Inputan Opsional:
+3. Parameter Tambahan (tergantung tipe pasien)
+   - Tipe: Varies
+   - Keterangan: Parameter tambahan sesuai kondisi pasien
+
+
+I. INPUTAN UNTUK SISTEM AUTENTIKASI
+-----------------------------------
+
+Registrasi (Inputan Wajib):
+1. Username
+   - Tipe: Text
+   - Keterangan: Username unik untuk login
+
+2. Email
+   - Tipe: Email
+   - Keterangan: Email valid dan unik
+
+3. Password
+   - Tipe: Password
+   - Keterangan: Minimal 6 karakter
+
+4. Konfirmasi Password
+   - Tipe: Password
+   - Keterangan: Harus sama dengan password
+
+5. Nama Lengkap
+   - Tipe: Text
+   - Keterangan: Nama lengkap pengguna
+
+Login (Inputan Wajib):
+1. Username atau Email
+   - Tipe: Text/Email
+
+2. Password
+   - Tipe: Password
+
+
+J. INPUTAN UNTUK API REQUEST
+-----------------------------
+
+Inputan Wajib:
+1. API Key
+   - Tipe: Header atau Query Parameter
+   - Format: X-API-Key: your_api_key atau ?api_key=your_api_key
+
+2. Endpoint
+   - Tipe: URL
+   - Contoh: /api/foods/search
+
+3. Parameter Request (tergantung endpoint)
+   - Tipe: Varies
+   - Contoh untuk search: ?q=search_term
+
+
+K. VALIDASI INPUTAN
+-------------------
+
+Sistem melakukan validasi pada semua inputan untuk memastikan:
+1. Data yang dimasukkan sesuai dengan tipe data yang diharapkan
+2. Nilai berada dalam range yang valid
+3. Field wajib tidak boleh kosong
+4. Format data sesuai (email, tanggal, dll.)
+5. Data numerik dalam range yang masuk akal
+6. Karakter khusus di-sanitize untuk mencegah XSS
+
+
+VIII. KESIMPULAN
+================================================================================
+
+Nutrition Analysis Pro adalah sistem yang komprehensif dengan berbagai fitur canggih 
+untuk analisis nutrisi. Sistem ini menggunakan teknologi modern dan teruji yang 
+memastikan keamanan, performa, dan kemudahan penggunaan. Dengan berbagai fitur yang 
+tersedia, sistem ini dapat memenuhi kebutuhan berbagai pengguna mulai dari ahli gizi 
+klinis hingga peneliti nutrisi.
+
+Sistem ini dirancang dengan memperhatikan aspek keamanan, akurasi, dan user experience. 
+Setiap fitur dikembangkan dengan mempertimbangkan kebutuhan pengguna dan standar industri 
+untuk memastikan hasil yang akurat dan dapat diandalkan.
+
+Rumus-rumus yang digunakan dalam sistem ini telah diakui secara internasional dan nasional, 
+seperti WHO Child Growth Standards, Permenkes No.2 Tahun 2020, AKG 2019, dan standar 
+PERSAGI/ADA. Hal ini memastikan bahwa hasil analisis yang diberikan akurat, dapat 
+diandalkan, dan sesuai dengan standar medis yang berlaku.
+
+================================================================================
+                        END OF DOCUMENT
+================================================================================

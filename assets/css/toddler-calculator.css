@@ -1,0 +1,349 @@
+/* Styling untuk Kalkulator Status Gizi Balita */
+.calculator-form {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.calculator-form .form-section {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 4px solid #10b981;
+}
+
+.calculator-form .form-section h5 {
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.calculator-form .form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.calculator-form .form-control,
+.calculator-form .form-select,
+.calculator-form .form-control-md,
+.calculator-form .form-select-md {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    padding: 10px 15px;
+    font-size: 1rem;
+    line-height: 1.5;
+    height: calc(1.5em + 1rem + 2px);
+    transition: all 0.3s ease;
+}
+
+.calculator-form .form-control:focus,
+.calculator-form .form-select:focus,
+.calculator-form .form-control-md:focus,
+.calculator-form .form-select-md:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+.calculator-form small.text-muted {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+    display: block;
+}
+
+.calculator-form .btn-primary,
+.calculator-form .btn-secondary,
+.calculator-form .btn-success,
+.calculator-form .btn-info {
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: calc(1.5em + 1rem + 2px);
+    transition: all 0.3s ease;
+}
+
+.calculator-form .btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.calculator-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.result-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    margin-top: 40px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.result-section {
+    border-left: 4px solid #10b981;
+    padding-left: 20px;
+    margin-bottom: 30px;
+    page-break-inside: avoid;
+}
+
+.result-section h5 {
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+}
+
+.nutrition-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #059669;
+}
+
+.badge-custom {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.printable-area {
+    background: white;
+    padding: 40px;
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.printable-header {
+    text-align: center;
+    border-bottom: 3px solid #10b981;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.printable-header h3 {
+    color: #10b981;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.loading-spinner {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-spinner.active {
+    display: block;
+}
+
+.validation-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.validation-error.show {
+    display: block;
+}
+
+.form-control.is-invalid,
+.form-control-md.is-invalid,
+.form-select.is-invalid,
+.form-select-md.is-invalid {
+    border-color: #dc3545;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+#overallStatus .card {
+    border: 1px solid #dee2e6;
+}
+
+#overallStatus .badge {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    margin-top: 5px;
+}
+
+#formulaExplanationSection {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#formulaExplanationSection h6 {
+    color: #10b981;
+    font-weight: 600;
+}
+
+#formulaExplanationSection ul {
+    padding-left: 20px;
+}
+
+#formulaExplanationSection code {
+    background: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+@media print {
+    /* Hide "Profesional" text from "Catatan & Saran Profesional" */
+    .hide-profesional-text {
+        display: none !important;
+    }
+    
+    /* Hide specific text in Cairan & Serat */
+    .hide-cairan-keterangan {
+        display: none !important;
+    }
+    
+    /* Page 1 ends after Distribusi Makronutrien */
+    .pdf-page-1-end {
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+    
+    /* Page 2 starts with Komposisi Tubuh */
+    .pdf-page-2-start {
+        page-break-before: always !important;
+        break-before: page !important;
+    }
+    
+    /* Page 2 ends after Visualisasi Distribusi Kalori */
+    .pdf-page-2-end {
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+    
+    /* Page 3 starts with Catatan & Saran */
+    .pdf-page-3-start {
+        page-break-before: always !important;
+        break-before: page !important;
+    }
+    
+    /* Ensure sections don't break inside */
+    .result-section {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    /* Sembunyikan elemen yang tidak perlu */
+    .no-print {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    
+    /* Pastikan Data Inputan Status Gizi tidak muncul di PDF */
+    .result-section.no-print {
+        display: none !important;
+        visibility: hidden !important;
+        page-break-after: avoid !important;
+        page-break-before: avoid !important;
+    }
+    .calculator-form {
+        display: none !important;
+    }
+    
+    /* Sembunyikan semua button saat print */
+    button, .btn, [class*="btn"], input[type="button"], input[type="submit"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    
+    /* Pertahankan layout asli - jangan ubah padding, margin, atau struktur */
+    body {
+        background: white;
+    }
+    
+    #resultsArea {
+        display: block !important;
+    }
+    
+    /* Pertahankan semua styling asli dari result-section dan card */
+    .result-section {
+        page-break-inside: avoid;
+    }
+    
+    .card {
+        page-break-inside: avoid;
+    }
+    
+    /* Tampilkan canvas/chart saat print dengan ukuran yang sama */
+    canvas {
+        max-width: 100% !important;
+    }
+    
+    /* Tampilkan semua alert dan info box saat print */
+    .alert {
+        page-break-inside: avoid;
+    }
+    
+    /* Tampilkan semua tabel saat print */
+    table {
+        page-break-inside: avoid;
+    }
+    
+    /* Ukuran kertas A4 dengan margin */
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+    
+    /* Pastikan page breaks bekerja dengan baik */
+    .pdf-page-1-end {
+        page-break-after: always !important;
+        break-after: page !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .pdf-page-2-start {
+        page-break-before: always !important;
+        break-before: page !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    .pdf-page-2-end {
+        page-break-after: always !important;
+        break-after: page !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .pdf-page-3-start {
+        page-break-before: always !important;
+        break-before: page !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+}
+

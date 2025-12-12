@@ -1,0 +1,56 @@
+# PHP
+*.log
+*.cache
+/vendor/
+/node_modules/
+
+# Database credentials (if separate file)
+config/database.php
+
+# Uploads and user-generated content
+uploads/
+exports/
+temp/
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Session files
+sessions/
+
+# Cache
+cache/
+*.cache
+
+# Logs
+logs/
+*.log
+
+# Composer
+/vendor/
+composer.lock
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build
+dist/
+build/
+

@@ -1,0 +1,64 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Redirect to HTTPS (optional, uncomment if using SSL)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(config|includes|database)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP Settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# Error pages (optional)
+# ErrorDocument 404 /404.php
+# ErrorDocument 500 /500.php
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# Clean URL Rewrite Rules
+# Rewrite untuk recipes
+RewriteBase /gizipro/
+
+# Skip rewrite if file exists
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule . - [L]
+
+# Dashboard
+RewriteRule ^dashboard/?$ index.php [L,QSA]
+
+# Resep dengan slug (detail resep)
+RewriteRule ^resep/([a-z0-9-]+)/?$ recipes/view.php?slug=$1 [L,QSA]
+
+# Edit resep dengan slug
+RewriteRule ^resep/([a-z0-9-]+)/edit/?$ recipes/edit.php?slug=$1 [L,QSA]
+
+# Large portion dengan slug
+RewriteRule ^resep/([a-z0-9-]+)/large-portion/?$ recipes/large-portion.php?slug=$1 [L,QSA]
+
+# Export dengan slug
+RewriteRule ^resep/([a-z0-9-]+)/export/([a-z]+)/?$ recipes/export.php?slug=$1&format=$2 [L,QSA]
+RewriteRule ^resep/([a-z0-9-]+)/export-ingredients/([a-z]+)/?$ recipes/export_ingredients_detail.php?slug=$1&format=$2 [L,QSA]
+
+# Backward compatibility - redirect old ID-based URLs to slug-based
+RewriteRule ^recipes/view/([0-9]+)/?$ recipes/view.php?id=$1 [L,QSA]
+RewriteRule ^recipes/edit/([0-9]+)/?$ recipes/edit.php?id=$1 [L,QSA]
+RewriteRule ^recipes/large-portion/([0-9]+)/?$ recipes/large-portion.php?recipe_id=$1 [L,QSA]
+RewriteRule ^recipes/export/([0-9]+)/([a-z]+)/?$ recipes/export.php?id=$1&format=$2 [L,QSA]
+RewriteRule ^recipes/export-ingredients/([0-9]+)/([a-z]+)/?$ recipes/export_ingredients_detail.php?id=$1&format=$2 [L,QSA]
+
+
+
+
